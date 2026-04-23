@@ -5,16 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Акерке Оразхан</title>
+    <style>
+       
+        .nav-active { display: block !important; }
+    </style>
 </head>
 <body class="bg-gray-100 p-4 md:p-6 font-sans">
-    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden">
+    
+    <div class="fixed top-6 right-6 z-50 md:hidden">
+        <button class="btn-burger bg-gray-900 text-white p-2 rounded-lg shadow-lg">
+            <img src="https://img.icons8.com/sf-regular/1200/menu.jpg" class="invert" width="30" height="25" />
+        </button>
+        <button class="btn-x hidden bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg font-bold">X</button>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden relative">
         
         <div class="bg-gray-900 text-white px-6 py-5">
             <h1 class="text-2xl font-bold">Акерке Оразхан</h1>
             <p class="text-indigo-200 text-sm mt-1">Расписание на завтра 08.04.</p>
         </div>
 
-        
         <div class="p-5 overflow-x-auto">
             <div class="flex gap-3 min-w-max">
                 <div class="bg-indigo-50 rounded-xl px-5 py-3 text-center border border-indigo-100 min-w-[70px]">
@@ -51,16 +62,39 @@
                 </div>
             </div>
         </div>
-        <div class="border-t border-gray-200">
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Расписание уроков</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Мои курсы</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Оценки</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Работы/экзамены</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Учебный план</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Результаты</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Посещаемость</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Платежи</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Замены</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Меню столовой</span></div>
-            <div class="px-6 py-3 flex items-center gap-3"><i class="far fa-calendar-alt text-gray-400 w-5"></i><span class="text-gray-700">Фотографии</span></div>
-        </div>
+
+        <div id="main-menu" class="border-t border-gray-200 hidden md:block">
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Расписание уроков</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Мои курсы</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Оценки</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Работы/экзамены</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Учебный план</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Результаты</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Посещаемость</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Платежи</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Замены</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Меню столовой</span></div>
+            <div class="px-6 py-3 flex items-center gap-3 hover:bg-gray-50 cursor-pointer"><span class="text-gray-700">Фотографии</span></div>
+        </div>  
+    </div>
+
+    <script>
+        
+        const btnBurger = document.querySelector(".btn-burger");
+        const btnX = document.querySelector(".btn-x");
+        const menu = document.querySelector("#main-menu");
+
+        btnBurger.addEventListener("click", function () {
+            btnBurger.classList.add("hidden"); 
+            btnX.classList.remove("hidden");   
+            menu.classList.add("nav-active");  
+        });
+
+        btnX.addEventListener("click", function () {
+            btnX.classList.add("hidden");       
+            btnBurger.classList.remove("hidden"); 
+            menu.classList.remove("nav-active");  
+        });
+    </script>
+</body>
+</html>
